@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeonPulse Studio | ستوديو نيون بللس</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #00f0ff;
+--secondary: #ff00e5;
+--accent: #7b2dff;
+--dark: #0a0a1a;
+--darker: #050510;
+--light: #ffffff;
+--gray: #8892b0;
+--glass: rgba(255,255,255,0.05);
+--glass-border: rgba(255,255,255,0.1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Tajawal', sans-serif;
+background: var(--dark);
+color: var(--light);
+overflow-x: hidden;
+transition: all 0.5s ease;
+}
+#particles-canvas {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+z-index: 0;
+pointer-events: none;
+}
+.navbar {
+position: fixed;
+top: 0; width: 100%;
+padding: 1rem 5%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+z-index: 1000;
+background: rgba(10,10,26,0.8);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid var(--glass-border);
+}
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+font-family: 'Poppins', sans-serif;
+font-size: 1.8rem;
+font-weight: 800;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.logo i {
+font-size: 2rem;
+color: var(--primary);
+-webkit-text-fill-color: var(--primary);
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+color: var(--light);
+text-decoration: none;
+font-weight: 500;
+font-size: 1rem;
+position: relative;
+transition: color 0.3s;
+}
+.nav-links a::after {
+content: '';
+position: absolute;
+bottom: -5px; right: 0;
+width: 0; height: 2px;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--primary); }
+.nav-actions { display: flex; gap: 1rem; align-items: center; }
+.btn {
+padding: 0.7rem 1.8rem;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+font-family: 'Tajawal', sans-serif;
+font-weight: 700;
+font-size: 0.95rem;
+transition: all 0.3s;
+position: relative;
+overflow: hidden;
+}
+.btn-primary {
+background: linear-gradient(135deg, var(--primary), var(--accent));
+color: var(--dark);
+}
+.btn-primary:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 30px rgba(0,240,255,0.3);
+}
+.btn-outline {
+background: transparent;
+color: var(--light);
+border: 2px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: var(--dark); }
+.admin-badge {
+display: none;
+background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+color: white;
+padding: 0.3rem 1rem;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 700;
+margin-left: 1rem;
+animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.7; }
+}
+.hero {
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+padding: 120px 5% 80px;
+overflow: hidden;
+}
+.hero::before {
+content: '';
+position: absolute;
+top: -50%; right: -20%;
+width: 600px; height: 600px;
+background: radial-gradient(circle, rgba(0,240,255,0.15), transparent 70%);
+border-radius: 50%;
+animation: float 6s ease-in-out infinite;
+}
+.hero::after {
+content: '';
+position: absolute;
+bottom: -30%; left: -10%;
+width: 500px; height: 500px;
+background: radial-gradient(circle, rgba(255,0,229,0.1), transparent 70%);
+border-radius: 50%;
+animation: float 8s ease-in-out infinite reverse;
+}
+@keyframes float {
+0%, 100% { transform: translate(0, 0); }
+50% { transform: translate(30px, -30px); }
+}
+.hero-content { text-align: center; max-width: 900px; z-index: 1; }
+.hero-badge {
+display: inline-block;
+padding: 0.5rem 1.5rem;
+background: var(--glass);
+border: 1px solid var(--glass-border);
+border-radius: 50px;
+font-size: 0.9rem;
+color: var(--primary);
+margin-bottom: 2rem;
+backdrop-filter: blur(10px);
+}
+.hero h1 {
+font-size: 4.5rem;
+font-weight: 900;
+line-height: 1.1;
+margin-bottom: 1.5rem;
+background: linear-gradient(135deg, var(--light) 30%, var(--primary), var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.hero h1 span {
+display: block;
+font-size: 1.5rem;
+font-weight: 400;
+color: var(--gray);
+-webkit-text-fill-color: var(--gray);
+margin-top: 1rem;
+}
+.hero p {
+font-size: 1.3rem;
+color: var(--gray);
+margin-bottom: 2.5rem;
+line-height: 1.8;
+}
+.hero-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+.btn-glow {
+position: relative;
+padding: 1rem 2.5rem;
+font-size: 1.1rem;
+}
+.btn-glow::before {
+content: '';
+position: absolute;
+inset: -2px;
+background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+border-radius: 50px;
+z-index: -1;
+opacity: 0;
+transition: opacity 0.3s;
+filter: blur(10px);
+}
+.btn-glow:hover::before { opacity: 1; }
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.8);
+backdrop-filter: blur(10px);
+z-index: 2000;
+display: none;
+align-items: center;
+justify-content: center;
+opacity: 0;
+transition: opacity 0.3s;
+}
+.modal-overlay.active { display: flex; opacity: 1; }
+.modal {
+background: linear-gradient(145deg, #151530, #0a0a1a);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 3rem;
+width: 90%;
+max-width: 450px;
+position: relative;
+transform: scale(0.9);
+transition: transform 0.3s;
+box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+.modal-overlay.active .modal { transform: scale(1); }
+.modal-close {
+position: absolute;
+top: 1.5rem; left: 1.5rem;
+background: none;
+border: none;
+color: var(--gray);
+font-size: 1.5rem;
+cursor: pointer;
+transition: color 0.3s;
+}
+.modal-close:hover { color: var(--light); }
+.modal h2 { font-size: 2rem; margin-bottom: 0.5rem; text-align: center; }
+.modal p { color: var(--gray); text-align: center; margin-bottom: 2rem; }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label {
+display: block;
+margin-bottom: 0.5rem;
+font-weight: 600;
+color: var(--light);
+}
+.form-group input, .form-group textarea {
+width: 100%;
+padding: 1rem 1.2rem;
+background: var(--glass);
+border: 2px solid var(--glass-border);
+border-radius: 12px;
+color: var(--light);
+font-family: 'Tajawal', sans-serif;
+font-size: 1rem;
+transition: all 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 20px rgba(0,240,255,0.1);
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--gray); }
+.modal .btn { width: 100%; padding: 1rem; font-size: 1.1rem; margin-top: 1rem; }
+.modal-footer { text-align: center; margin-top: 1.5rem; color: var(--gray); }
+.modal-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.section { padding: 100px 5%; position: relative; z-index: 1; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 {
+font-size: 3rem;
+font-weight: 800;
+margin-bottom: 1rem;
+background: linear-gradient(135deg, var(--light), var(--primary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.section-header p {
+color: var(--gray);
+font-size: 1.2rem;
+max-width: 600px;
+margin: 0 auto;
+}
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+.service-card {
+background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 2.5rem;
+transition: all 0.4s;
+position: relative;
+overflow: hidden;
+}
+.service-card::before {
+content: '';
+position: absolute;
+top: 0; left: 0;
+width: 100%; height: 4px;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+transform: scaleX(0);
+transition: transform 0.4s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+transform: translateY(-10px);
+border-color: rgba(0,240,255,0.3);
+box-shadow: 0 20px 40px rgba(0,240,255,0.1);
+}
+.service-icon {
+width: 70px; height: 70px;
+background: linear-gradient(135deg, var(--primary), var(--accent));
+border-radius: 20px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.8rem;
+margin-bottom: 1.5rem;
+color: var(--dark);
+}
+.service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700; }
+.service-card p { color: var(--gray); line-height: 1.7; }
+.promo-section {
+background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(255,0,229,0.05));
+border-top: 1px solid var(--glass-border);
+border-bottom: 1px solid var(--glass-border);
+}
+.promo-container { max-width: 1000px; margin: 0 auto; text-align: center; }
+.video-wrapper {
+position: relative;
+border-radius: 24px;
+overflow: hidden;
+border: 2px solid var(--glass-border);
+box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+.video-wrapper video { width: 100%; display: block; }
+.video-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(10,10,26,0.9), transparent);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.play-btn {
+width: 80px; height: 80px;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+border: none;
+border-radius: 50%;
+color: var(--dark);
+font-size: 1.8rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.3s;
+box-shadow: 0 10px 30px rgba(0,240,255,0.3);
+}
+.play-btn:hover {
+transform: scale(1.1);
+box-shadow: 0 15px 40px rgba(0,240,255,0.5);
+}
+.portfolio-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 2rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+.portfolio-item {
+position: relative;
+border-radius: 20px;
+overflow: hidden;
+aspect-ratio: 16/10;
+cursor: pointer;
+border: 1px solid var(--glass-border);
+}
+.portfolio-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.5s;
+}
+.portfolio-item:hover img { transform: scale(1.1); }
+.portfolio-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(10,10,26,0.95), rgba(10,10,26,0.3));
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 2rem;
+opacity: 0;
+transition: opacity 0.3s;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+.portfolio-overlay h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.portfolio-overlay p { color: var(--gray); }
+.stats-section { background: linear-gradient(135deg, rgba(123,45,255,0.1), rgba(0,240,255,0.1)); }
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 3rem;
+max-width: 1000px;
+margin: 0 auto;
+text-align: center;
+}
+.stat-item h3 {
+font-size: 3.5rem;
+font-weight: 900;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.stat-item p { color: var(--gray); font-size: 1.1rem; margin-top: 0.5rem; }
+.pricing-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+max-width: 1000px;
+margin: 0 auto;
+}
+.pricing-card {
+background: var(--glass);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 2.5rem;
+text-align: center;
+transition: all 0.4s;
+position: relative;
+}
+.pricing-card.featured {
+border-color: var(--primary);
+transform: scale(1.05);
+box-shadow: 0 20px 40px rgba(0,240,255,0.1);
+}
+.pricing-card.featured::before {
+content: 'الأكثر طلباً';
+position: absolute;
+top: -12px;
+left: 50%;
+transform: translateX(-50%);
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: var(--dark);
+padding: 0.3rem 1.5rem;
+border-radius: 20px;
+font-size: 0.85rem;
+font-weight: 700;
+}
+.pricing-card:hover {
+transform: translateY(-10px);
+border-color: rgba(0,240,255,0.3);
+}
+.pricing-card.featured:hover { transform: scale(1.05) translateY(-10px); }
+.pricing-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+.price {
+font-size: 3.5rem;
+font-weight: 900;
+margin: 1.5rem 0;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.price span { font-size: 1rem; color: var(--gray); -webkit-text-fill-color: var(--gray); }
+.pricing-features { list-style: none; margin: 2rem 0; text-align: right; }
+.pricing-features li {
+padding: 0.7rem 0;
+color: var(--gray);
+border-bottom: 1px solid var(--glass-border);
+}
+.pricing-features li:last-child { border-bottom: none; }
+.pricing-features li i { color: var(--primary); margin-left: 0.5rem; }
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 2rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+.testimonial-card {
+background: var(--glass);
+border: 1px solid var(--glass-border);
+border-radius: 20px;
+padding: 2rem;
+transition: all 0.3s;
+}
+.testimonial-card:hover {
+transform: translateY(-5px);
+border-color: rgba(0,240,255,0.2);
+}
+.testimonial-header {
+display: flex;
+align-items: center;
+gap: 1rem;
+margin-bottom: 1.5rem;
+}
+.testimonial-avatar {
+width: 60px; height: 60px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--dark);
+}
+.testimonial-info h4 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+.testimonial-info .stars { color: #ffd700; }
+.testimonial-card p {
+color: var(--gray);
+line-height: 1.8;
+font-style: italic;
+}
+.contact-section { background: linear-gradient(135deg, rgba(0,240,255,0.05), rgba(123,45,255,0.05)); }
+.contact-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 4rem;
+max-width: 1100px;
+margin: 0 auto;
+align-items: start;
+}
+.contact-info h3 { font-size: 2rem; margin-bottom: 1.5rem; }
+.contact-info p { color: var(--gray); margin-bottom: 2rem; line-height: 1.8; }
+.contact-item {
+display: flex;
+align-items: center;
+gap: 1rem;
+margin-bottom: 1.5rem;
+padding: 1rem;
+background: var(--glass);
+border-radius: 16px;
+border: 1px solid var(--glass-border);
+transition: all 0.3s;
+}
+.contact-item:hover {
+border-color: var(--primary);
+transform: translateX(-5px);
+}
+.contact-item i {
+width: 50px; height: 50px;
+background: linear-gradient(135deg, var(--primary), var(--accent));
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+color: var(--dark);
+flex-shrink: 0;
+}
+.contact-item div h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+.contact-item div p { color: var(--gray); margin: 0; font-size: 0.95rem; }
+.contact-form {
+background: var(--glass);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 2.5rem;
+}
+.contact-form h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+.contact-form .form-group { margin-bottom: 1.2rem; }
+.contact-form textarea {
+width: 100%;
+padding: 1rem 1.2rem;
+background: rgba(255,255,255,0.05);
+border: 2px solid var(--glass-border);
+border-radius: 12px;
+color: var(--light);
+font-family: 'Tajawal', sans-serif;
+font-size: 1rem;
+resize: vertical;
+min-height: 120px;
+transition: all 0.3s;
+}
+.contact-form textarea:focus {
+outline: none;
+border-color: var(--primary);
+}
+.admin-panel {
+display: none;
+position: fixed;
+top: 80px;
+right: 20px;
+width: 320px;
+background: linear-gradient(145deg, #1a1a3a, #0f0f2a);
+border: 1px solid var(--glass-border);
+border-radius: 20px;
+padding: 1.5rem;
+z-index: 999;
+box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+max-height: calc(100vh - 100px);
+overflow-y: auto;
+}
+.admin-panel.active { display: block; }
+.admin-panel h3 {
+font-size: 1.2rem;
+margin-bottom: 1.5rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+.admin-panel h3 i { color: var(--secondary); }
+.admin-section {
+margin-bottom: 1.5rem;
+padding-bottom: 1.5rem;
+border-bottom: 1px solid var(--glass-border);
+}
+.admin-section:last-child {
+border-bottom: none;
+margin-bottom: 0;
+padding-bottom: 0;
+}
+.admin-section h4 {
+font-size: 0.95rem;
+color: var(--gray);
+margin-bottom: 1rem;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.admin-btn {
+width: 100%;
+padding: 0.8rem;
+margin-bottom: 0.5rem;
+background: var(--glass);
+border: 1px solid var(--glass-border);
+border-radius: 12px;
+color: var(--light);
+font-family: 'Tajawal', sans-serif;
+font-size: 0.9rem;
+cursor: pointer;
+transition: all 0.3s;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+.admin-btn:hover {
+background: rgba(0,240,255,0.1);
+border-color: var(--primary);
+}
+.admin-btn i { width: 24px; text-align: center; }
+.theme-options {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 0.5rem;
+}
+.theme-option {
+aspect-ratio: 1;
+border-radius: 12px;
+cursor: pointer;
+border: 2px solid transparent;
+transition: all 0.3s;
+position: relative;
+}
+.theme-option:hover { transform: scale(1.1); }
+.theme-option.active { border-color: var(--light); }
+.theme-option::after {
+content: attr(data-name);
+position: absolute;
+bottom: -20px;
+left: 50%;
+transform: translateX(-50%);
+font-size: 0.7rem;
+white-space: nowrap;
+color: var(--gray);
+}
+.posts-section {
+display: none;
+padding: 100px 5%;
+position: relative;
+z-index: 1;
+}
+.posts-section.active { display: block; }
+.post-editor {
+background: var(--glass);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 2rem;
+max-width: 800px;
+margin: 0 auto 3rem;
+}
+.post-editor h3 { margin-bottom: 1.5rem; }
+.post-list {
+display: grid;
+gap: 1.5rem;
+max-width: 800px;
+margin: 0 auto;
+}
+.post-item {
+background: var(--glass);
+border: 1px solid var(--glass-border);
+border-radius: 16px;
+padding: 1.5rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+transition: all 0.3s;
+}
+.post-item:hover { border-color: var(--primary); }
+.post-item h4 { margin-bottom: 0.3rem; }
+.post-item p { color: var(--gray); font-size: 0.9rem; }
+.post-actions { display: flex; gap: 0.5rem; }
+.post-actions button {
+width: 36px; height: 36px;
+border-radius: 10px;
+border: none;
+cursor: pointer;
+transition: all 0.3s;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.btn-edit { background: rgba(0,240,255,0.2); color: var(--primary); }
+.btn-delete { background: rgba(255,0,0,0.2); color: #ff4444; }
+.post-actions button:hover { transform: scale(1.1); }
+footer {
+background: var(--darker);
+border-top: 1px solid var(--glass-border);
+padding: 60px 5% 30px;
+position: relative;
+z-index: 1;
+}
+.footer-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 3rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+.footer-brand .logo { margin-bottom: 1rem; font-size: 1.5rem; }
+.footer-brand p { color: var(--gray); line-height: 1.8; }
+.footer-links h4 { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--light); }
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 0.8rem; }
+.footer-links a {
+color: var(--gray);
+text-decoration: none;
+transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--primary); }
+.social-links {
+display: flex;
+gap: 1rem;
+margin-top: 1.5rem;
+}
+.social-links a {
+width: 45px; height: 45px;
+background: var(--glass);
+border: 1px solid var(--glass-border);
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--light);
+font-size: 1.2rem;
+transition: all 0.3s;
+}
+.social-links a:hover {
+background: var(--primary);
+color: var(--dark);
+transform: translateY(-3px);
+}
+.footer-bottom {
+text-align: center;
+padding-top: 2rem;
+margin-top: 3rem;
+border-top: 1px solid var(--glass-border);
+color: var(--gray);
+}
+.fade-in {
+opacity: 0;
+transform: translateY(30px);
+transition: all 0.8s ease;
+}
+.fade-in.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.toast {
+position: fixed;
+bottom: 30px;
+left: 50%;
+transform: translateX(-50%) translateY(100px);
+background: linear-gradient(135deg, var(--primary), var(--accent));
+color: var(--dark);
+padding: 1rem 2rem;
+border-radius: 12px;
+font-weight: 700;
+z-index: 3000;
+opacity: 0;
+transition: all 0.4s;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.toast.show {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+@media (max-width: 768px) {
+.hero h1 { font-size: 2.5rem; }
+.nav-links { display: none; }
+.contact-grid { grid-template-columns: 1fr; }
+.pricing-card.featured { transform: scale(1); }
+.admin-panel { width: calc(100% - 40px); right: 20px; }
+}
+body.theme-purple {
+--primary: #a855f7;
+--secondary: #ec4899;
+--accent: #8b5cf6;
+}
+body.theme-gold {
+--primary: #f59e0b;
+--secondary: #ef4444;
+--accent: #d97706;
+}
+body.theme-green {
+--primary: #10b981;
+--secondary: #06b6d4;
+--accent: #059669;
+}
+body.theme-red {
+--primary: #ef4444;
+--secondary: #f97316;
+--accent: #dc2626;
+}
+</style>
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+
+<nav class="navbar">
+<div class="logo">
+<i class="fas fa-bolt"></i>
+NeonPulse
+</div>
+<ul class="nav-links">
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#services">خدماتنا</a></li>
+<li><a href="#portfolio">أعمالنا</a></li>
+<li><a href="#pricing">الأسعار</a></li>
+<li><a href="#contact">تواصل معنا</a></li>
+</ul>
+<div class="nav-actions">
+<span class="admin-badge" id="adminBadge">مدير الموقع</span>
+<button class="btn btn-outline" id="loginBtn" onclick="openModal('loginModal')">
+<i class="fas fa-user"></i> تسجيل الدخول
+</button>
+<button class="btn btn-primary" id="adminPanelBtn" onclick="toggleAdminPanel()" style="display:none;">
+<i class="fas fa-cog"></i> لوحة التحكم
+</button>
+<button class="btn btn-outline" id="logoutBtn" onclick="logout()" style="display:none;">
+<i class="fas fa-sign-out-alt"></i> خروج
+</button>
+</div>
+</nav>
+
+<div class="admin-panel" id="adminPanel">
+<h3><i class="fas fa-crown"></i> لوحة تحكم المدير</h3>
+<div class="admin-section">
+<h4>إدارة المحتوى</h4>
+<button class="admin-btn" onclick="showPostsSection()">
+<i class="fas fa-newspaper"></i> إدارة المنشورات
+</button>
+<button class="admin-btn" onclick="addNewButton()">
+<i class="fas fa-plus-circle"></i> إضافة زر جديد
+</button>
+<button class="admin-btn" onclick="editHeroText()">
+<i class="fas fa-edit"></i> تعديل نص الواجهة
+</button>
+</div>
+<div class="admin-section">
+<h4>الثيمات</h4>
+<div class="theme-options">
+<div class="theme-option active" style="background: linear-gradient(135deg, #00f0ff, #ff00e5);" data-name="افتراضي" onclick="changeTheme('default', this)"></div>
+<div class="theme-option" style="background: linear-gradient(135deg, #a855f7, #ec4899);" data-name="بنفسجي" onclick="changeTheme('purple', this)"></div>
+<div class="theme-option" style="background: linear-gradient(135deg, #f59e0b, #ef4444);" data-name="ذهبي" onclick="changeTheme('gold', this)"></div>
+<div class="theme-option" style="background: linear-gradient(135deg, #10b981, #06b6d4);" data-name="أخضر" onclick="changeTheme('green', this)"></div>
+<div class="theme-option" style="background: linear-gradient(135deg, #ef4444, #f97316);" data-name="أحمر" onclick="changeTheme('red', this)"></div>
+</div>
+</div>
+<div class="admin-section">
+<h4>إعدادات</h4>
+<button class="admin-btn" onclick="showToast('تم حفظ الإعدادات')">
+<i class="fas fa-save"></i> حفظ التغييرات
+</button>
+<button class="admin-btn" onclick="resetSite()">
+<i class="fas fa-undo"></i> إعادة تعيين
+</button>
+</div>
+</div>
+
+<div class="modal-overlay" id="loginModal">
+<div class="modal">
+<button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+<h2>تسجيل الدخول</h2>
+<p>أهلاً بك مجدداً في NeonPulse</p>
+<form onsubmit="handleLogin(event)">
+<div class="form-group">
+<label>اسم المستخدم</label>
+<input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+</div>
+<div class="form-group">
+<label>كلمة المرور</label>
+<input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+</div>
+<button type="submit" class="btn btn-primary btn-glow">دخول</button>
+</form>
+<div class="modal-footer">
+ليس لديك حساب؟ <a href="#" onclick="switchModal('loginModal', 'registerModal')">إنشاء حساب</a>
+</div>
+</div>
+</div>
+
+<div class="modal-overlay" id="registerModal">
+<div class="modal">
+<button class="modal-close" onclick="closeModal('registerModal')"><i class="fas fa-times"></i></button>
+<h2>إنشاء حساب</h2>
+<p>انضم إلى عالم NeonPulse الاحترافي</p>
+<form onsubmit="handleRegister(event)">
+<div class="form-group">
+<label>الاسم الكامل</label>
+<input type="text" placeholder="أدخل اسمك الكامل" required>
+</div>
+<div class="form-group">
+<label>البريد الإلكتروني</label>
+<input type="email" placeholder="example@email.com" required>
+</div>
+<div class="form-group">
+<label>اسم المستخدم</label>
+<input type="text" placeholder="أدخل اسم المستخدم" required>
+</div>
+<div class="form-group">
+<label>كلمة المرور</label>
+<input type="password" placeholder="أدخل كلمة المرور" required>
+</div>
+<button type="submit" class="btn btn-primary btn-glow">إنشاء الحساب</button>
+</form>
+<div class="modal-footer">
+لديك حساب بالفعل؟ <a href="#" onclick="switchModal('registerModal', 'loginModal')">تسجيل الدخول</a>
+</div>
+</div>
+</div>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="hero-badge">
+<i class="fas fa-star"></i> أفضل ستوديو رقمي في المنطقة
+</div>
+<h1>
+NeonPulse Studio
+<span>نحول أفكارك إلى واقع رقمي مذهل</span>
+</h1>
+<p>
+نحن فريق متخصص في تصميم المواقع، ترويج الحسابات، وإنتاج مقاطع الفيديو الاحترافية. 
+دعنا نبني معاً علامتك التجارية بأحدث التقنيات وأفضل الاستراتيجيات.
+</p>
+<div class="hero-buttons">
+<button class="btn btn-primary btn-glow" onclick="openModal('loginModal')">
+<i class="fas fa-rocket"></i> ابدأ مشروعك الآن
+</button>
+<button class="btn btn-outline" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+<i class="fas fa-eye"></i> شاهد أعمالنا
+</button>
+</div>
+</div>
+</section>
+
+<section class="section" id="services">
+<div class="section-header fade-in">
+<h2>خدماتنا المتميزة</h2>
+<p>نقدم حلولاً رقمية شاملة تلبي جميع احتياجاتك التقنية والتسويقية</p>
+</div>
+<div class="services-grid">
+<div class="service-card fade-in">
+<div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+<h3>تصميم المواقع</h3>
+<p>تصميم مواقع احترافية متجاوبة مع جميع الأجهزة، مع تحسين محركات البحث SEO وأداء فائق السرعة.</p>
+</div>
+<div class="service-card fade-in">
+<div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+<h3>ترويج الحسابات</h3>
+<p>إدارة محترفة لحسابات التواصل الاجتماعي مع استراتيجيات تسويقية مبتكرة لزيادة الوصول والتفاعل.</p>
+</div>
+<div class="service-card fade-in">
+<div class="service-icon"><i class="fas fa-video"></i></div>
+<h3>إنتاج الفيديو</h3>
+<p>مونتاج احترافي وتأثيرات بصرية مذهلة مع رسوم متحركة ثلاثية الأبعاد لمحتوى يخطف الأنظار.</p>
+</div>
+<div class="service-card fade-in">
+<div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+<h3>الهوية البصرية</h3>
+<p>تصميم شعارات وهويات بصرية متكاملة تعكس قيمة علامتك التجارية بأسلوب عصري وفريد.</p>
+</div>
+<div class="service-card fade-in">
+<div class="service-icon"><i class="fas fa-chart-line"></i></div>
+<h3>تحليل البيانات</h3>
+<p>تقارير تحليلية دقيقة لأداء حساباتك مع توصيات مخصصة لتحسين النتائج وزيادة العائد.</p>
+</div>
+<div class="service-card fade-in">
+<div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+<h3>تطبيقات الجوال</h3>
+<p>تطوير تطبيقات iOS و Android بأحدث التقنيات مع واجهات مستخدم سلسة وتجربة فريدة.</p>
+</div>
+</div>
+</section>
+
+<section class="section promo-section">
+<div class="section-header fade-in">
+<h2>شاهدنا بالعمل</h2>
+<p>مقطع ترويجي يعكس احترافيتنا وإبداعنا في العمل</p>
+</div>
+<div class="promo-container fade-in">
+<div class="video-wrapper">
+<div style="background: linear-gradient(135deg, #0a0a1a, #1a1a3a); padding: 80px 40px; text-align: center; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+<div style="font-size: 5rem; margin-bottom: 2rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+<i class="fas fa-play-circle"></i>
+</div>
+<h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--light);">مقطع ترويجي احترافي</h3>
+<p style="color: var(--gray); max-width: 500px; line-height: 1.8;">
+شاهد كيف نحول الأفكار إلى واقع رقمي مذهل. من تصميم المواقع إلى إنتاج الفيديو، 
+نقدم حلولاً شاملة لعلامتك التجارية.
+</p>
+<button class="btn btn-primary btn-glow" style="margin-top: 2rem;" onclick="showToast('سيتم تشغيل الفيديو قريباً')">
+<i class="fas fa-play"></i> تشغيل الفيديو
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="portfolio">
+<div class="section-header fade-in">
+<h2>أعمالنا المميزة</h2>
+<p>نماذج من مشاريعنا التي نفخر بتقديمها لعملائنا</p>
+</div>
+<div class="portfolio-grid">
+<div class="portfolio-item fade-in">
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" alt="Project 1">
+<div class="portfolio-overlay">
+<h3>منصة تسويق إلكتروني</h3>
+<p>تصميم وتطوير متكامل</p>
+</div>
+</div>
+<div class="portfolio-item fade-in">
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800" alt="Project 2">
+<div class="portfolio-overlay">
+<h3>لوحة تحكم تحليلية</h3>
+<p>تصميم UI/UX احترافي</p>
+</div>
+</div>
+<div class="portfolio-item fade-in">
+<img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800" alt="Project 3">
+<div class="portfolio-overlay">
+<h3>تطبيق جوال ذكي</h3>
+<p>iOS & Android</p>
+</div>
+</div>
+<div class="portfolio-item fade-in">
+<img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800" alt="Project 4">
+<div class="portfolio-overlay">
+<h3>حملة تسويقية متكاملة</h3>
+<p>ترويج وإدارة محتوى</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section stats-section">
+<div class="stats-grid">
+<div class="stat-item fade-in">
+<h3 class="counter" data-target="500">0</h3>
+<p>مشروع منجز</p>
+</div>
+<div class="stat-item fade-in">
+<h3 class="counter" data-target="350">0</h3>
+<p>عميل سعيد</p>
+</div>
+<div class="stat-item fade-in">
+<h3 class="counter" data-target="50">0</h3>
+<p>جائزة عالمية</p>
+</div>
+<div class="stat-item fade-in">
+<h3 class="counter" data-target="24">0</h3>
+<p>دعم فني على مدار الساعة</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="pricing">
+<div class="section-header fade-in">
+<h2>باقات الأسعار</h2>
+<p>اختر الباقة المناسبة لاحتياجاتك مع إمكانية التخصيص</p>
+</div>
+<div class="pricing-grid">
+<div class="pricing-card fade-in">
+<h3>الباقة الأساسية</h3>
+<div class="price">$199 <span>/شهرياً</span></div>
+<ul class="pricing-features">
+<li><i class="fas fa-check"></i> تصميم موقع متجاوب</li>
+<li><i class="fas fa-check"></i> إدارة حسابين سوشيال</li>
+<li><i class="fas fa-check"></i> 5 منشورات أسبوعياً</li>
+<li><i class="fas fa-check"></i> تقرير شهري</li>
+<li><i class="fas fa-check"></i> دعم فني عبر البريد</li>
+</ul>
+<button class="btn btn-outline" style="width:100%;">اختر الباقة</button>
+</div>
+<div class="pricing-card featured fade-in">
+<h3>الباقة الاحترافية</h3>
+<div class="price">$499 <span>/شهرياً</span></div>
+<ul class="pricing-features">
+<li><i class="fas fa-check"></i> تصميم موقع متقدم + SEO</li>
+<li><i class="fas fa-check"></i> إدارة 5 حسابات سوشيال</li>
+<li><i class="fas fa-check"></i> 15 منشور + 3 فيديوهات</li>
+<li><i class="fas fa-check"></i> تحليل أسبوعي مفصل</li>
+<li><i class="fas fa-check"></i> دعم فني 24/7</li>
+<li><i class="fas fa-check"></i> استشارة تسويقية شهرية</li>
+</ul>
+<button class="btn btn-primary" style="width:100%;">اختر الباقة</button>
+</div>
+<div class="pricing-card fade-in">
+<h3>الباقة المؤسسية</h3>
+<div class="price">$999 <span>/شهرياً</span></div>
+<ul class="pricing-features">
+<li><i class="fas fa-check"></i> حلول مخصصة كاملة</li>
+<li><i class="fas fa-check"></i> إدارة جميع المنصات</li>
+<li><i class="fas fa-check"></i> محتوى غير محدود</li>
+<li><i class="fas fa-check"></i> فريق عمل مخصص</li>
+<li><i class="fas fa-check"></i> تقارير يومية</li>
+<li><i class="fas fa-check"></i> استشارات أسبوعية</li>
+</ul>
+<button class="btn btn-outline" style="width:100%;">تواصل معنا</button>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-header fade-in">
+<h2>آراء عملائنا</h2>
+<p>نفخر بثقة عملائنا ونسعى دائماً لتجاوز توقعاتهم</p>
+</div>
+<div class="testimonials-grid">
+<div class="testimonial-card fade-in">
+<div class="testimonial-header">
+<div class="testimonial-avatar">أ</div>
+<div class="testimonial-info">
+<h4>أحمد العلي</h4>
+<div class="stars">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+</div>
+</div>
+</div>
+<p>"تجربة رائعة مع NeonPulse! الموقع الذي صمموه لشركتنا تجاوز كل توقعاتنا. فريق محترف ومتعاون بشكل استثنائي."</p>
+</div>
+<div class="testimonial-card fade-in">
+<div class="testimonial-header">
+<div class="testimonial-avatar">س</div>
+<div class="testimonial-info">
+<h4>سارة محمد</h4>
+<div class="stars">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+</div>
+</div>
+</div>
+<p>"الفيديوهات الترويجية التي أنتجوها لعلامتنا التجارية حققت نتائج مذهلة. زيادة في المبيعات بنسبة 300% خلال شهر واحد!"</p>
+</div>
+<div class="testimonial-card fade-in">
+<div class="testimonial-header">
+<div class="testimonial-avatar">خ</div>
+<div class="testimonial-info">
+<h4>خالد الراشد</h4>
+<div class="stars">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+</div>
+</div>
+</div>
+<p>"إدارة حسابات التواصل الاجتماعي كانت ممتازة. المحتوى المقدم احترافي والتفاعل مع الجمهور استثنائي. أنصح بالتعامل معهم بشدة."</p>
+</div>
+</div>
+</section>
+
+<section class="posts-section" id="postsSection">
+<div class="section-header">
+<h2>إدارة المنشورات</h2>
+<p>أضف، عدل، أو احذف منشورات الموقع</p>
+</div>
+<div class="post-editor">
+<h3><i class="fas fa-plus-circle"></i> منشور جديد</h3>
+<div class="form-group">
+<label>عنوان المنشور</label>
+<input type="text" id="postTitle" placeholder="أدخل عنوان المنشور">
+</div>
+<div class="form-group">
+<label>محتوى المنشور</label>
+<textarea id="postContent" placeholder="أدخل محتوى المنشور..."></textarea>
+</div>
+<button class="btn btn-primary" onclick="addPost()">
+<i class="fas fa-paper-plane"></i> نشر المنشور
+</button>
+</div>
+<div class="post-list" id="postList">
+<div class="post-item">
+<div>
+<h4>إطلاق خدمة التصميم ثلاثي الأبعاد</h4>
+<p>تم إضافة خدمة جديدة لتصميم الرسوم المتحركة ثلاثية الأبعاد...</p>
+</div>
+<div class="post-actions">
+<button class="btn-edit"><i class="fas fa-edit"></i></button>
+<button class="btn-delete" onclick="deletePost(this)"><i class="fas fa-trash"></i></button>
+</div>
+</div>
+<div class="post-item">
+<div>
+<h4>عروض خاصة لشهر رمضان</h4>
+<p>خصومات تصل إلى 50% على جميع باقات التسويق الرقمي...</p>
+</div>
+<div class="post-actions">
+<button class="btn-edit"><i class="fas fa-edit"></i></button>
+<button class="btn-delete" onclick="deletePost(this)"><i class="fas fa-trash"></i></button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section contact-section" id="contact">
+<div class="section-header fade-in">
+<h2>تواصل معنا</h2>
+<p>نحن هنا لمساعدتك في تحقيق أهدافك الرقمية</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info fade-in">
+<h3>معلومات التواصل</h3>
+<p>لا تتردد في التواصل معنا لأي استفسار أو طلب خدمة. فريقنا جاهز لمساعدتك على مدار الساعة.</p>
+<div class="contact-item">
+<i class="fas fa-phone-alt"></i>
+<div>
+<h4>رقم الهاتف</h4>
+<p>+963 981 433 899</p>
+</div>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<div>
+<h4>البريد الإلكتروني</h4>
+<p>draek2003@gmail.com</p>
+</div>
+</div>
+<div class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<div>
+<h4>الموقع</h4>
+<p>متاحون للعمل عن بعد حول العالم</p>
+</div>
+</div>
+<div class="contact-item">
+<i class="fas fa-clock"></i>
+<div>
+<h4>ساعات العمل</h4>
+<p>24/7 - نعمل على مدار الساعة</p>
+</div>
+</div>
+</div>
+<div class="contact-form fade-in">
+<h3>أرسل رسالتك</h3>
+<form onsubmit="handleContact(event)">
+<div class="form-group">
+<input type="text" placeholder="الاسم الكامل" required>
+</div>
+<div class="form-group">
+<input type="email" placeholder="البريد الإلكتروني" required>
+</div>
+<div class="form-group">
+<input type="text" placeholder="الموضوع">
+</div>
+<div class="form-group">
+<textarea placeholder="رسالتك..." required></textarea>
+</div>
+<button type="submit" class="btn btn-primary btn-glow" style="width:100%;">
+<i class="fas fa-paper-plane"></i> إرسال الرسالة
+</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="logo">
+<i class="fas fa-bolt"></i>
+NeonPulse
+</div>
+<p>ستوديو رقمي متخصص في تصميم المواقع، التسويق الرقمي، وإنتاج المحتوى الاحترافي. نحول رؤيتك إلى واقع ملموس.</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+</div>
+</div>
+<div class="footer-links">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#services">خدماتنا</a></li>
+<li><a href="#portfolio">أعمالنا</a></li>
+<li><a href="#pricing">الأسعار</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h4>خدماتنا</h4>
+<ul>
+<li><a href="#">تصميم المواقع</a></li>
+<li><a href="#">ترويج الحسابات</a></li>
+<li><a href="#">إنتاج الفيديو</a></li>
+<li><a href="#">الهوية البصرية</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h4>تواصل معنا</h4>
+<ul>
+<li><a href="tel:+963981433899"><i class="fas fa-phone"></i> +963 981 433 899</a></li>
+<li><a href="mailto:draek2003@gmail.com"><i class="fas fa-envelope"></i> draek2003@gmail.com</a></li>
+<li><a href="#"><i class="fas fa-map-marker-alt"></i> متاحون للعمل عن بعد</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 NeonPulse Studio. جميع الحقوق محفوظة. | صمم بـ <i class="fas fa-heart" style="color: var(--secondary);"></i> بواسطة محمد حسن</p>
+</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script>
+// Particles Background
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+constructor() {
+this.x = Math.random() * canvas.width;
+this.y = Math.random() * canvas.height;
+this.size = Math.random() * 2 + 0.5;
+this.speedX = (Math.random() - 0.5) * 0.5;
+this.speedY = (Math.random() - 0.5) * 0.5;
+this.color = Math.random() > 0.5 ? '#00f0ff' : '#ff00e5';
+this.opacity = Math.random() * 0.5 + 0.1;
+}
+update() {
+this.x += this.speedX;
+this.y += this.speedY;
+if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+}
+draw() {
+ctx.beginPath();
+ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+ctx.fillStyle = this.color;
+ctx.globalAlpha = this.opacity;
+ctx.fill();
+ctx.globalAlpha = 1;
+}
+}
+
+function initParticles() {
+particles = [];
+for (let i = 0; i < 100; i++) {
+particles.push(new Particle());
+}
+}
+
+function animateParticles() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+particles.forEach(p => {
+p.update();
+p.draw();
+});
+// Draw connections
+for (let i = 0; i < particles.length; i++) {
+for (let j = i + 1; j < particles.length; j++) {
+const dx = particles[i].x - particles[j].x;
+const dy = particles[i].y - particles[j].y;
+const dist = Math.sqrt(dx * dx + dy * dy);
+if (dist < 100) {
+ctx.beginPath();
+ctx.strokeStyle = 'rgba(0,240,255,0.1)';
+ctx.lineWidth = 0.5;
+ctx.moveTo(particles[i].x, particles[i].y);
+ctx.lineTo(particles[j].x, particles[j].y);
+ctx.stroke();
+}
+}
+}
+requestAnimationFrame(animateParticles);
+}
+initParticles();
+animateParticles();
+
+// Modal Functions
+function openModal(id) {
+document.getElementById(id).classList.add('active');
+}
+
+function closeModal(id) {
+document.getElementById(id).classList.remove('active');
+}
+
+function switchModal(from, to) {
+closeModal(from);
+setTimeout(() => openModal(to), 300);
+}
+
+// Login Handler
+function handleLogin(e) {
+e.preventDefault();
+const username = document.getElementById('username').value.trim();
+const password = document.getElementById('password').value.trim();
+
+// Check credentials - accept both Arabic and English variants
+const isValidUser = (username === 'محمد حسن' || username === 'mohammad' || username === 'admin');
+const isValidPass = (password === 'draek.com' || password === 'draek');
+
+if (isValidUser && isValidPass) {
+closeModal('loginModal');
+document.getElementById('loginBtn').style.display = 'none';
+document.getElementById('adminPanelBtn').style.display = 'inline-block';
+document.getElementById('logoutBtn').style.display = 'inline-block';
+document.getElementById('adminBadge').style.display = 'inline-block';
+showToast('مرحباً محمد حسن! تم تسجيل الدخول كمدير');
+} else {
+showToast('اسم المستخدم أو كلمة المرور غير صحيحة');
+}
+}
+
+// Register Handler
+function handleRegister(e) {
+e.preventDefault();
+closeModal('registerModal');
+showToast('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول');
+}
+
+// Logout
+function logout() {
+document.getElementById('loginBtn').style.display = 'inline-block';
+document.getElementById('adminPanelBtn').style.display = 'none';
+document.getElementById('logoutBtn').style.display = 'none';
+document.getElementById('adminBadge').style.display = 'none';
+document.getElementById('adminPanel').classList.remove('active');
+showToast('تم تسجيل الخروج بنجاح');
+}
+
+// Admin Panel
+function toggleAdminPanel() {
+document.getElementById('adminPanel').classList.toggle('active');
+}
+
+// Theme Changer
+function changeTheme(theme, el) {
+document.body.className = theme === 'default' ? '' : 'theme-' + theme;
+document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('active'));
+el.classList.add('active');
+showToast('تم تغيير الثيم بنجاح');
+}
+
+// Posts Section
+function showPostsSection() {
+const section = document.getElementById('postsSection');
+section.classList.toggle('active');
+if (section.classList.contains('active')) {
+section.scrollIntoView({ behavior: 'smooth' });
+}
+}
+
+function addPost() {
+const title = document.getElementById('postTitle').value;
+const content = document.getElementById('postContent').value;
+if (!title || !content) {
+showToast('يرجى ملء جميع الحقول');
+return;
+}
+const postList = document.getElementById('postList');
+const newPost = document.createElement('div');
+newPost.className = 'post-item';
+newPost.innerHTML = `
+<div>
+<h4>${title}</h4>
+<p>${content}</p>
+</div>
+<div class="post-actions">
+<button class="btn-edit"><i class="fas fa-edit"></i></button>
+<button class="btn-delete" onclick="deletePost(this)"><i class="fas fa-trash"></i></button>
+</div>
+`;
+postList.insertBefore(newPost, postList.firstChild);
+document.getElementById('postTitle').value = '';
+document.getElementById('postContent').value = '';
+showToast('تم نشر المنشور بنجاح');
+}
+
+function deletePost(btn) {
+btn.closest('.post-item').remove();
+showToast('تم حذف المنشور');
+}
+
+function addNewButton() {
+const text = prompt('أدخل نص الزر:');
+if (text) {
+const hero = document.querySelector('.hero-buttons');
+const btn = document.createElement('button');
+btn.className = 'btn btn-outline';
+btn.innerHTML = `<i class="fas fa-plus"></i> ${text}`;
+btn.onclick = function() { showToast('تم النقر على: ' + text); };
+hero.appendChild(btn);
+showToast('تم إضافة الزر بنجاح');
+}
+}
+
+function editHeroText() {
+const newText = prompt('أدخل النص الجديد للواجهة:', document.querySelector('.hero h1 span').textContent);
+if (newText) {
+document.querySelector('.hero h1 span').textContent = newText;
+showToast('تم تعديل النص بنجاح');
+}
+}
+
+function resetSite() {
+if (confirm('هل أنت متأكد من إعادة التعيين؟')) {
+location.reload();
+}
+}
+
+// Contact Handler
+function handleContact(e) {
+e.preventDefault();
+showToast('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً');
+e.target.reset();
+}
+
+// Toast Notification
+function showToast(message) {
+const toast = document.getElementById('toast');
+toast.textContent = message;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Scroll Animations
+const observerOptions = { threshold: 0.1 };
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+}
+});
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Counter Animation
+const counterObserver = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+const counter = entry.target;
+const target = parseInt(counter.getAttribute('data-target'));
+let current = 0;
+const increment = target / 50;
+const timer = setInterval(() => {
+current += increment;
+if (current >= target) {
+counter.textContent = target + '+';
+clearInterval(timer);
+} else {
+counter.textContent = Math.floor(current);
+}
+}, 30);
+counterObserver.unobserve(counter);
+}
+});
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// Smooth Scroll for Nav Links
+document.querySelectorAll('.nav-links a').forEach(link => {
+link.addEventListener('click', (e) => {
+e.preventDefault();
+const target = document.querySelector(link.getAttribute('href'));
+if (target) {
+target.scrollIntoView({ behavior: 'smooth' });
+}
+});
+});
+
+// Close modals on outside click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+overlay.addEventListener('click', (e) => {
+if (e.target === overlay) {
+overlay.classList.remove('active');
+}
+});
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+const navbar = document.querySelector('.navbar');
+if (window.scrollY > 50) {
+navbar.style.background = 'rgba(10,10,26,0.95)';
+} else {
+navbar.style.background = 'rgba(10,10,26,0.8)';
+}
+});
+</script>
+</body>
+</html>
